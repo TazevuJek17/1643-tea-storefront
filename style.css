@@ -148,3 +148,28 @@ body:not([data-page="home"]) h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); }
 .cart-plan { display: block; font-size: .9rem; }
 .cart-plan select { display: block; max-width: 100%; color: inherit; }
 .cart-row { grid-template-columns: 48px minmax(0,1fr) auto; }
+
+body { min-height: 100svh; display: flex; flex-direction: column; }
+main { flex: 1; }
+footer { background: #e3e8da; }
+.story-hero { background: var(--forest); color: var(--paper); }
+.story-hero .story { max-width: 1240px; grid-template-columns: minmax(0, .84fr) minmax(0, 1fr); }
+.story-copy { padding-block: clamp(30px, 6vw, 84px); }
+.story-copy p { color: #e0e4d6; margin: 18px 0 0; }
+.story-copy .story-label { color: var(--gold); margin: 0 0 11px; font-weight: 650; }
+.story-photo { display: block; width: 100%; height: auto; aspect-ratio: 1.23; object-fit: cover; border-radius: 52px 4px 4px 4px; margin-block: 24px; }
+.story-market { background: #e7ddc8; }
+.story-market-content { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: baseline; gap: 12px 48px; padding-block: clamp(35px,6vw,76px); }
+.story-market h2 { font-size: clamp(2.2rem,4vw,3.65rem); }
+.story-market p { max-width: 43ch; margin: 0; }
+body[data-page="ingredients"] { background: #ece5d6; }
+body[data-page="ingredients"] .site-header { background: var(--paper); }
+.spec-layout .info { align-self: start; padding: clamp(18px,3vw,32px); background: var(--sage); border-radius: 5px; }
+body[data-page="shop"] { background: #ede8db; }
+.filters { padding: 14px 16px; background: var(--sage); border-radius: 5px; }
+.verification { padding: 16px 19px; background: #e6dcc8; border: 0; border-inline-start: 3px solid #865239; }
+@media (max-width: 640px) {
+  .story-hero .story, .story-market-content { grid-template-columns: 1fr; }
+  .story-copy { padding: 32px 0 0; }
+  .story-photo { margin: 0 0 20px; aspect-ratio: 1.47; }
+}
