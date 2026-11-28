@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore 1643 Botanical Tea, six concept blends for everyday tea rituals.">
+  <meta name="theme-color" content="#202e22">
+  <title>1643 Botanical Tea</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="shop.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap bar">
+      <a href="#top" class="brand">1643<small>Botanical Tea</small></a>
+      <nav aria-label="Main navigation"><a href="#shop">Shop tea</a><a href="#ingredients">Ingredients</a><a href="#story">Our story</a></nav>
+      <div class="tools"><button type="button" id="account">Account</button><button type="button" id="bag">Bag <span id="count">0</span></button></div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">A cup for<br>every hour.</h1>
+          <p>Bright citrus in the morning, cool mint after lunch, and soft florals as the day winds down.</p>
+          <a class="button hero-button" href="#shop">Explore the blends</a>
+        </div>
+        <img class="hero-picture" src="assets/tea-ritual.webp" alt="A ceramic cup of amber tea beside a green tea tin and fresh mint" width="1536" height="1024" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="wrap section moments-section" id="moments" aria-labelledby="moments-title">
+      <div class="section-head">
+        <h2 id="moments-title">Shop by moment</h2>
+        <p>Choose when you like to take your tea.</p>
+      </div>
+      <div id="categories" class="moments"></div>
+    </section>
+
+    <section class="wrap section collection" id="shop" aria-labelledby="collection-title">
+      <div class="section-head">
+        <div>
+          <h2 id="collection-title" tabindex="-1">The tea collection</h2>
+          <p>Six concept blends for the Bulgaria storefront preview.</p>
+        </div>
+        <button type="button" id="reset" class="link" hidden>Show all blends</button>
+      </div>
+      <div id="catalog" class="grid"></div>
+      <aside class="trust">
+        <div><strong>Product information</strong><p>Verified ingredients, labels and test documents will be added before launch.</p></div>
+        <a href="#ingredients">See what will be available</a>
+      </aside>
+    </section>
+
+    <section class="spec" id="ingredients" aria-labelledby="ingredients-title">
+      <div class="wrap section spec-layout">
+        <div><h2 id="ingredients-title">Ingredients<br>&amp; compliance</h2><p>Product information planned for the Bulgarian storefront.</p></div>
+        <div class="info">
+          <article><h3>Bulgarian food label</h3><p>Ingredients, allergens, net quantity and storage instructions.</p></article>
+          <article><h3>Nutrition &amp; composition</h3><p>Origin, blend proportions, caffeine and nutrition information where applicable.</p></article>
+          <article><h3>Testing &amp; certification</h3><p>Supplier records, test reports and verified certificates when available.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section story" id="story" aria-labelledby="story-title">
+      <img src="assets/rose.webp" alt="Rose petals, a pink tea tin and a ceramic cup" width="512" height="512" loading="lazy">
+      <div><h2 id="story-title">Make time for tea.</h2><p>1643 is developing botanical teas for everyday rituals. This preview brings floral, herbal and roasted flavours together for our Bulgaria storefront.</p><a href="#shop">Explore the blends</a></div>
+    </section>
+  </main>
+  <footer><div class="wrap bar"><a href="#top" class="brand">1643</a><p>Storefront preview. Products and orders are for demonstration.</p></div></footer>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="dialog-top"><button id="close" type="button" aria-label="Close">×</button></div><div id="panel"></div></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
