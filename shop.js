@@ -23,6 +23,8 @@ let lastOrder = load("1643-order", []);
 let reminder = load("1643-reminder", false);
 let filter = null;
 let toastTimer;
+const categories = byId("categories");
+const catalog = byId("catalog");
 
 function showToast(message) {
   byId("toast").textContent = message;
@@ -48,13 +50,18 @@ function openPanel(html) {
   modal.scrollTop = 0;
 }
 function renderCatalog() {
-  byId("categories").innerHTML = products.map(p => `<button type="button" class="moment" data-id="${p.id}" aria-pressed="${filter === p.id}"><img src="assets/${p.id}.webp" alt="" width="512" height="512" loading="lazy"><span>${p.moment}</span></button>`).join("");
-  byId("catalog").innerHTML = products.filter(p => !filter || p.id === filter).map(p => `<button type="button" class="card" data-id="${p.id}"><img src="assets/${p.id}.webp" alt="" width="512" height="512" loading="lazy"><span class="product-line"><span class="product-title">${p.name}</span><span class="product-price">${currency.format(p.price)}</span></span><span class="product-cue">${p.cue}</span></button>`).join("");
-  byId("reset").hidden = !filter;
+  const visible = products.filter(product => !filter || product.id === filter);
+  catalog.innerHTML = visible.map(p => `<button type="button" class="card" data-id="${p.id}"><img src="assets/${p.id}.webp" alt="" width="512" height="512" loading="lazy"><span class="product-line"><span class="product-title">${p.name}</span><span class="product-price">${currency.format(p.price)}</span></span><span class="product-cue">${p.cue}</span></button>`).join("");
+  for (const button of categories.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.id === (filter ?? "")));
+  }
+  byId("filter-status").textContent = visible.length === 1 ? "1 blend shown" : `${visible.length} blends shown`;
 }
 function showProduct(p) {
+  const ingredientsPhoto = ["mint","citrus"].includes(p.id) ? "tea-fresh-botanicals" :
+    ["rose","lavender","calm"].includes(p.id) ? "tea-floral-botanicals" : "tea-ingredients";
   openPanel(`<div class="detail"><img src="assets/${p.id}.webp" alt="${p.name} concept packaging" width="512" height="512"><div><p class="eyebrow">${p.moment}</p><h2 id="modal-title">${p.name}</h2><p>${p.description}</p><p id="product-price">${currency.format(p.price)}</p><p class="note">Concept product · Illustrative price and ingredients</p><div class="buy"><label for="plan">Purchase option</label><select id="plan">${Object.entries(plans).map(([key,label]) => `<option value="${key}">${label}</option>`).join("")}</select><button id="add" class="button">Add to demo bag</button></div></div>
-  <div class="wide"><details open><summary>Ingredients &amp; sourcing</summary><dl><dt>Concept ingredients</dt><dd>${p.ingredients}</dd><dt>Origin &amp; proportions</dt><dd>Pending supplier confirmation</dd><dt>Caffeine</dt><dd>Pending confirmation</dd><dt>Allergens</dt><dd>See verified label when available</dd></dl></details><details><summary>Brewing guide</summary><dl><dt>Water</dt><dd>${p.water} °C</dd><dt>Steep</dt><dd>${p.time} min</dd><dt>Infusions</dt><dd>${p.infusions}</dd></dl><p class="note">Illustrative brewing instructions.</p></details></div></div>`);
+  <div class="wide"><details open><summary>Ingredients &amp; sourcing</summary><dl><dt>Concept ingredients</dt><dd>${p.ingredients}</dd><dt>Origin &amp; proportions</dt><dd>Pending supplier confirmation</dd><dt>Caffeine</dt><dd>Pending confirmation</dd><dt>Allergens</dt><dd>See verified label when available</dd></dl><figure class="ingredient-figure"><img class="brew-photo" src="assets/${ingredientsPhoto}.webp" alt="" width="512" height="512" loading="lazy"><figcaption class="note">Botanical illustration</figcaption></figure></details><details><summary>Brewing guide</summary><dl><dt>Water</dt><dd>${p.water} °C</dd><dt>Steep</dt><dd>${p.time} min</dd><dt>Infusions</dt><dd>${p.infusions}</dd></dl><p class="note">Illustrative brewing instructions.</p><img class="brew-photo" src="assets/tea-brewing.webp" alt="Ceramic cup and tea strainer with steeping herbs" width="512" height="512" loading="lazy"></details></div></div>`);
   byId("plan").addEventListener("change", event => { byId("product-price").textContent = currency.format(unitPrice(p, event.target.value)); });
   byId("add").addEventListener("click", () => {
     add(p.id, byId("plan").value);
@@ -68,9 +75,19 @@ function showBag() {
     const p = lookup(line.id);
     const price = unitPrice(p,line.plan)*line.qty;
     total += price;
-    return `<div class="cart-row"><img src="assets/${p.id}.webp" alt=""><div><strong>${p.name}</strong><p class="note">${plans[line.plan]}</p><p>${currency.format(price)}</p></div><div class="qty"><button data-index="${i}" data-change="-1" aria-label="Remove one ${p.name}">−</button><span>${line.qty}</span><button data-index="${i}" data-change="1" aria-label="Add one ${p.name}">+</button></div></div>`;
+    return `<div class="cart-row"><img src="assets/${p.id}.webp" alt=""><div><strong>${p.name}</strong><label class="cart-plan">Purchase option <select data-plan-index="${i}" aria-label="Purchase option for ${p.name}">${Object.entries(plans).map(([key,label]) => `<option value="${key}"${key === line.plan ? " selected" : ""}>${label}</option>`).join("")}</select></label><p>${currency.format(price)}</p></div><div class="qty"><button data-index="${i}" data-change="-1" aria-label="Remove one ${p.name}">−</button><span>${line.qty}</span><button data-index="${i}" data-change="1" aria-label="Add one ${p.name}">+</button></div></div>`;
   });
   openPanel(`<h2 id="modal-title">Your demo bag</h2>${rows.join("") || "<p>Your bag is empty.</p>"}${cart.length ? `<p class="cart-total">Subtotal · ${currency.format(total)}</p><p class="note">Checkout records a demo order on this device. No payment is collected.</p><button class="button" id="checkout">Place demo order</button>` : ""}`);
+  for (const select of panel.querySelectorAll("[data-plan-index]")) {
+    select.addEventListener("change", () => {
+      const index = Number(select.dataset.planIndex);
+      const [line] = cart.splice(index, 1);
+      add(line.id, select.value, line.qty);
+      showBag();
+      const replacement = cart.findIndex(item => item.id === line.id && item.plan === select.value);
+      panel.querySelector(`[data-plan-index="${replacement}"]`)?.focus();
+    });
+  }
   panel.querySelectorAll("[data-change]").forEach(button => button.addEventListener("click", () => {
     const index = Number(button.dataset.index);
     cart[index].qty += Number(button.dataset.change);
@@ -98,25 +115,24 @@ function showAccount(message = "") {
     save("1643-reminder",reminder);
   });
 }
-byId("categories").addEventListener("click", event => {
+categories?.addEventListener("click", event => {
   const button = event.target.closest("[data-id]");
   if (!button) return;
-  filter = filter === button.dataset.id ? null : button.dataset.id;
+  filter = button.dataset.id || null;
   renderCatalog();
-  byId("collection-title").focus({preventScroll:true});
-  byId("shop").scrollIntoView();
 });
-byId("catalog").addEventListener("click", event => {
+catalog?.addEventListener("click", event => {
   const button = event.target.closest("[data-id]");
   if (button) showProduct(lookup(button.dataset.id));
-});
-byId("reset").addEventListener("click", () => {
-  filter = null;
-  renderCatalog();
-  byId("collection-title").focus({preventScroll:true});
 });
 byId("bag").addEventListener("click", showBag);
 byId("account").addEventListener("click", () => showAccount());
 byId("close").addEventListener("click", () => modal.close());
-renderCatalog();
+if (catalog) {
+  categories.innerHTML = '<button type="button" class="moment" data-id="">All teas</button>' +
+    products.map(p => `<button type="button" class="moment" data-id="${p.id}">${p.moment}</button>`).join("");
+  const requestedBlend = new URLSearchParams(location.search).get("blend");
+  if (lookup(requestedBlend)) filter = requestedBlend;
+  renderCatalog();
+}
 updateCart();
