@@ -7,13 +7,15 @@ const products = [
     "flavor": "Rose, citrus peel and date",
     "description": "Soft rose aroma opens into citrus peel and a date-like sweetness.",
     "ingredients": "Rose flowers, aged tangerine peel, astragalus root, ophiopogon root, jujube dates.",
-    "alt": "Pink concept box, dried rosebuds, astragalus root slices and a cup of tea",
+    "alt": "1643 Rose & Astragalus Herbal Tea YX01 box with a green lid on a green backdrop",
     "body": 2,
     "finish": 4,
     "water": 95,
     "time": "5–7",
     "price": 9.9,
-    "subscription": true
+    "subscription": true,
+    "zh": "玫瑰黄芪茶",
+    "photo": "1643-yx01.webp"
   },
   {
     "id": "honeysuckle-cassia",
@@ -23,13 +25,15 @@ const products = [
     "flavor": "Chrysanthemum, honeysuckle and licorice",
     "description": "Chrysanthemum and honeysuckle give it a floral aroma, with earthy cassia seed and a licorice finish.",
     "ingredients": "Cassia seeds, goji berries, licorice root, Hangzhou chrysanthemum, honeysuckle, gardenia fruit.",
-    "alt": "Yellow concept box with pale chrysanthemum blossoms, cassia seeds and golden tea",
+    "alt": "1643 Honeysuckle & Cassia Seed Herbal Tea QG01 box with a orange lid on a green backdrop",
     "body": 3,
     "finish": 4,
     "water": 95,
     "time": "5–7",
     "price": 9.9,
-    "subscription": true
+    "subscription": true,
+    "zh": "金银花决明子茶",
+    "photo": "1643-qg01.webp"
   },
   {
     "id": "yam-gorgon",
@@ -39,64 +43,50 @@ const products = [
     "flavor": "Toasted malt, citrus and ginger",
     "description": "Toasted malt and root notes lead, followed by citrus peel and warming ginger.",
     "ingredients": "Chinese yam, gorgon seeds, malt (grain source pending), orange peel, Buddha’s hand citron, hawthorn, kudzu root, dried ginger.",
-    "alt": "Sage green concept box beside slices of Chinese yam, gorgon seeds and amber tea",
+    "alt": "1643 Chinese Yam & Gorgon Seed Herbal Tea YW01 box with a deep green lid on a green backdrop",
     "body": 4,
     "finish": 3,
     "water": 95,
     "time": "6–8",
     "price": 9.9,
-    "subscription": true
+    "subscription": true,
+    "zh": "山药芡实茶",
+    "photo": "1643-yw01.webp"
   },
   {
     "id": "adzuki-coix",
-    "name": "Adzuki Bean, Coix & Gorgon Seed Herbal Tea",
+    "name": "Adzuki, Coix & Gorgon Seed Herbal Tea",
     "sku": "QS01",
     "moment": "Grain & root",
     "flavor": "Mellow bean, grain and citrus peel",
     "description": "Adzuki and coix give the cup a mellow grain character, with a light citrus-peel finish.",
     "ingredients": "Aged tangerine peel, coix seeds, gorgon seeds, gardenia fruit, white hyacinth beans, adzuki beans.",
-    "alt": "Clay brown concept box, red adzuki beans, pale coix seeds and a cup of tea",
+    "alt": "1643 Adzuki, Coix & Gorgon Seed Herbal Tea QS01 box with a reddish brown lid on a green backdrop",
     "body": 4,
     "finish": 2,
     "water": 95,
     "time": "6–8",
     "price": 9.9,
-    "subscription": true
+    "subscription": true,
+    "zh": "赤小豆薏仁芡实茶",
+    "photo": "1643-qs01.webp"
   },
   {
     "id": "monk-fruit-mint",
-    "name": "Monk Fruit & Mint Herbal Tea",
+    "name": "Malva Nut & Monk Fruit Herbal Tea",
     "sku": "LY01",
     "moment": "Mint & fruit",
     "flavor": "Cool mint, monk fruit and citrus peel",
     "description": "A cool mint aroma with monk-fruit sweetness and a light citrus-peel note.",
     "ingredients": "Malva nuts (pang da hai), aged tangerine peel, chrysanthemum, monk fruit, mint leaves, honeysuckle.",
-    "alt": "Moss green concept box with dried monk fruit, mint leaves and a glass of tea",
+    "alt": "1643 Malva Nut & Monk Fruit Herbal Tea LY01 box with a gold lid on a green backdrop",
     "body": 2,
     "finish": 5,
     "water": 90,
     "time": "4–6",
     "price": 9.9,
-    "subscription": true
-  },
-  {
-    "id": "sample-pack",
-    "name": "Herbal Tea Sample Pack",
-    "moment": "Sample Pack",
-    "flavor": "Floral, grain and mint",
-    "description": "A proposed discovery pack with one sachet of each of the five botanical blends.",
-    "alt": "Concept presentation box with five individually wrapped tea sachets",
-    "price": 5.9,
-    "subscription": false
-  },
-  {
-    "id": "gift-set",
-    "name": "Herbal Tea Discovery Gift Set",
-    "moment": "Gift",
-    "flavor": "Floral, grain and mint",
-    "description": "A proposed tea gift set that introduces the five blends in a presentation box.",
-    "alt": "Kraft tea presentation box with ribbon and five individually wrapped concept sachets",
-    "price": 24.9,
-    "subscription": false
+    "subscription": true,
+    "zh": "胖大海罗汉果茶",
+    "photo": "1643-ly01.webp"
   }
 ];

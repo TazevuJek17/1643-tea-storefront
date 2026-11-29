@@ -1,6 +1,5 @@
 const plans = {"once":"One-time purchase", "monthly":"Every month · 10% off", "six":"Every 6 weeks · 10% off"};
 const currency = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"});
-const imageFor = (id) => id === "sample-pack" ? "gift-set" : id;
 const planOptions = (product, selected) => Object.entries(plans)
   .filter(([key]) => product.subscription || key === "once")
   .map(([key, label]) => `<option value="${key}"${key === selected ? " selected" : ""}>${label}</option>`).join("");
@@ -47,7 +46,7 @@ function openPanel(html) {
 }
 function renderCatalog() {
   const visible = products.filter(product => !filter || product.moment === filter || product.id === filter);
-  catalog.innerHTML = visible.map(p => `<a class="card product-link" href="product-${p.id}.html"><img src="assets/${imageFor(p.id)}.webp" alt="${p.alt}" width="512" height="512" loading="lazy"><span class="product-line"><span class="product-title">${p.name}</span><span class="product-price">${currency.format(p.price)}</span></span><span class="product-cue">${p.flavor}</span></a>`).join("");
+  catalog.innerHTML = visible.map(p => `<a class="card product-link" href="product-${p.id}.html"><img src="assets/${p.photo}" alt="${p.alt}" width="512" height="512" loading="lazy"><span class="product-line"><span class="product-title">${p.name}</span><span class="product-price">${currency.format(p.price)}</span></span><span class="product-cue">${p.flavor}</span><span class="product-sku">${p.sku}</span></a>`).join("");
   for (const button of categories.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.id === (lookup(filter)?.moment ?? filter ?? "")));
   }
@@ -75,7 +74,7 @@ function showBag() {
     const p = lookup(line.id);
     const price = unitPrice(p,line.plan)*line.qty;
     total += price;
-    return `<div class="cart-row"><img src="assets/${imageFor(p.id)}.webp" alt=""><div><strong>${p.name}</strong><label class="cart-plan">Purchase option <select data-plan-index="${i}" aria-label="Purchase option for ${p.name}">${planOptions(p,line.plan)}</select></label><p>${currency.format(price)}</p></div><div class="qty"><button data-index="${i}" data-change="-1" aria-label="Remove one ${p.name}">−</button><span>${line.qty}</span><button data-index="${i}" data-change="1" aria-label="Add one ${p.name}">+</button></div></div>`;
+    return `<div class="cart-row"><img src="assets/${p.photo}" alt=""><div><strong>${p.name}</strong><label class="cart-plan">Purchase option <select data-plan-index="${i}" aria-label="Purchase option for ${p.name}">${planOptions(p,line.plan)}</select></label><p>${currency.format(price)}</p></div><div class="qty"><button data-index="${i}" data-change="-1" aria-label="Remove one ${p.name}">−</button><span>${line.qty}</span><button data-index="${i}" data-change="1" aria-label="Add one ${p.name}">+</button></div></div>`;
   });
   openPanel(`<h2 id="modal-title">Your demo bag</h2>${rows.join("") || "<p>Your bag is empty.</p>"}${cart.length ? `<p class="cart-total">Subtotal · ${currency.format(total)}</p><p class="note">Checkout records a demo order on this device. No payment is collected.</p><button class="button" id="checkout">Place demo order</button>` : ""}`);
   for (const select of panel.querySelectorAll("[data-plan-index]")) {
