@@ -68,29 +68,40 @@ function mountProduct() {
   const product = lookup(document.body.dataset.product);
   const choice = product.subscription ? `<label for="plan">Purchase option</label><select id="plan">${planOptions(product,"once")}</select>` : "";
   const sizes = Object.entries(product.variants).map(([size, variant]) =>
-    `<option value="${size}">${size === "large" ? "Large" : "Small"} box · ${variant.count} sachets · ${currency.format(variant.price)}</option>`
+    `<label class="box-choice"><input type="radio" name="box-size" value="${size}" ${size === "large" ? "checked" : ""}><span><strong>${size === "large" ? "Large" : "Small"} box</strong><span>7 g × ${variant.count} sachets</span></span></label>`
   ).join("");
-  buy.innerHTML = `<label for="box-size">Box size</label><select id="box-size">${sizes}</select>` +
-    choice + '<button type="button" id="add" class="button">Add to demo bag</button>';
+  const price = byId("product-price");
+  buy.innerHTML = `<fieldset id="box-size"><legend>Box size</legend><div class="box-choices">${sizes}</div></fieldset>` +
+    choice + '<p class="selected-price"><span id="price-period"></span></p><button type="button" id="add" class="button">Add to demo bag</button>';
   const size = byId("box-size");
   const select = byId("plan");
   const photo = document.querySelector(".pdp-image");
+  const selectedSize = () => size.querySelector("input:checked").value;
+  const period = byId("price-period");
+  period.before(price);
+  period.parentElement.setAttribute("aria-live", "polite");
+  function refreshPrice() {
+    const plan = select?.value ?? "once";
+    price.textContent = currency.format(unitPrice(product.variants[selectedSize()], plan));
+    period.textContent = plan === "once" ? "per box" : plan === "monthly" ? "per box, every month" : "per box, every 6 weeks";
+  }
   function refreshProduct() {
-    const variant = product.variants[size.value];
+    const variant = product.variants[selectedSize()];
     photo.src = `assets/${variant.photo}`;
     photo.alt = variant.alt;
     photo.width = variant.width;
     photo.height = variant.height;
     byId("product-pack").textContent = `7 g × ${variant.count} sachets · ${variant.count * 7} g`;
-    byId("product-price").textContent = currency.format(unitPrice(variant, select?.value ?? "once"));
+    refreshPrice();
   }
   size.addEventListener("change", refreshProduct);
-  select?.addEventListener("change", refreshProduct);
+  select?.addEventListener("change", refreshPrice);
   byId("add").addEventListener("click", () => {
-    add(product.id, size.value, select?.value ?? "once");
+    add(product.id, selectedSize(), select?.value ?? "once");
     showBag();
     showToast("Added to your demo bag.");
   });
+  refreshProduct();
 }
 function showBag() {
   let total = 0;
