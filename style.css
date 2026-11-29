@@ -214,6 +214,9 @@ body[data-page="shop"] { background: #ede8db; }
 .pdp-image { background: #163b24; }
 .collection .section-head { align-items: start; flex-direction: column; gap: 4px; }
 .collection .section-head p { margin: 0; color: var(--muted); }
+.box-prices { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .55rem; font-size: .9rem; }
+body[data-page="shop"] .card img { aspect-ratio: 4 / 3; object-fit: cover; }
+.pdp-image { aspect-ratio: 4 / 3; object-fit: cover; }
 @media (max-width: 780px) {
   .site-header .bar { flex-wrap: wrap; }
   .site-header nav { order: 3; flex-basis: 100%; gap: 7px 14px; flex-wrap: wrap; justify-content: flex-start; }

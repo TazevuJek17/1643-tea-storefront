@@ -7,15 +7,30 @@ const products = [
     "flavor": "Rose, citrus peel and date",
     "description": "Soft rose aroma opens into citrus peel and a date-like sweetness.",
     "ingredients": "Rose flowers, aged tangerine peel, astragalus root, ophiopogon root, jujube dates.",
-    "alt": "1643 Rose & Astragalus Herbal Tea YX01 box with a green lid on a green backdrop",
     "body": 2,
     "finish": 4,
     "water": 95,
     "time": "5–7",
-    "price": 9.9,
     "subscription": true,
     "zh": "玫瑰黄芪茶",
-    "photo": "1643-yx01.webp"
+    "variants": {
+      "large": {
+        "price": 7.5,
+        "count": 10,
+        "photo": "1643-yx01-large.webp",
+        "alt": "1643 Rose & Astragalus Herbal Tea, large box with 10 sachets",
+        "width": 1152,
+        "height": 1152
+      },
+      "small": {
+        "price": 5.39,
+        "count": 7,
+        "photo": "1643-yx01-small.webp",
+        "alt": "1643 Rose & Astragalus Herbal Tea, small box with 7 sachets",
+        "width": 1152,
+        "height": 864
+      }
+    }
   },
   {
     "id": "honeysuckle-cassia",
@@ -25,15 +40,30 @@ const products = [
     "flavor": "Chrysanthemum, honeysuckle and licorice",
     "description": "Chrysanthemum and honeysuckle give it a floral aroma, with earthy cassia seed and a licorice finish.",
     "ingredients": "Cassia seeds, goji berries, licorice root, Hangzhou chrysanthemum, honeysuckle, gardenia fruit.",
-    "alt": "1643 Honeysuckle & Cassia Seed Herbal Tea QG01 box with a orange lid on a green backdrop",
     "body": 3,
     "finish": 4,
     "water": 95,
     "time": "5–7",
-    "price": 9.9,
     "subscription": true,
     "zh": "金银花决明子茶",
-    "photo": "1643-qg01.webp"
+    "variants": {
+      "large": {
+        "price": 6.0,
+        "count": 10,
+        "photo": "1643-qg01-large.webp",
+        "alt": "1643 Honeysuckle & Cassia Seed Herbal Tea, large box with 10 sachets",
+        "width": 1152,
+        "height": 1152
+      },
+      "small": {
+        "price": 5.39,
+        "count": 7,
+        "photo": "1643-qg01-small.webp",
+        "alt": "1643 Honeysuckle & Cassia Seed Herbal Tea, small box with 7 sachets",
+        "width": 1152,
+        "height": 864
+      }
+    }
   },
   {
     "id": "yam-gorgon",
@@ -43,15 +73,30 @@ const products = [
     "flavor": "Toasted malt, citrus and ginger",
     "description": "Toasted malt and root notes lead, followed by citrus peel and warming ginger.",
     "ingredients": "Chinese yam, gorgon seeds, malt (grain source pending), orange peel, Buddha’s hand citron, hawthorn, kudzu root, dried ginger.",
-    "alt": "1643 Chinese Yam & Gorgon Seed Herbal Tea YW01 box with a deep green lid on a green backdrop",
     "body": 4,
     "finish": 3,
     "water": 95,
     "time": "6–8",
-    "price": 9.9,
     "subscription": true,
     "zh": "山药芡实茶",
-    "photo": "1643-yw01.webp"
+    "variants": {
+      "large": {
+        "price": 6.0,
+        "count": 10,
+        "photo": "1643-yw01-large.webp",
+        "alt": "1643 Chinese Yam & Gorgon Seed Herbal Tea, large box with 10 sachets",
+        "width": 1152,
+        "height": 1152
+      },
+      "small": {
+        "price": 4.49,
+        "count": 7,
+        "photo": "1643-yw01-small.webp",
+        "alt": "1643 Chinese Yam & Gorgon Seed Herbal Tea, small box with 7 sachets",
+        "width": 1152,
+        "height": 864
+      }
+    }
   },
   {
     "id": "adzuki-coix",
@@ -61,15 +106,30 @@ const products = [
     "flavor": "Mellow bean, grain and citrus peel",
     "description": "Adzuki and coix give the cup a mellow grain character, with a light citrus-peel finish.",
     "ingredients": "Aged tangerine peel, coix seeds, gorgon seeds, gardenia fruit, white hyacinth beans, adzuki beans.",
-    "alt": "1643 Adzuki, Coix & Gorgon Seed Herbal Tea QS01 box with a reddish brown lid on a green backdrop",
     "body": 4,
     "finish": 2,
     "water": 95,
     "time": "6–8",
-    "price": 9.9,
     "subscription": true,
     "zh": "赤小豆薏仁芡实茶",
-    "photo": "1643-qs01.webp"
+    "variants": {
+      "large": {
+        "price": 6.0,
+        "count": 10,
+        "photo": "1643-qs01-large.webp",
+        "alt": "1643 Adzuki, Coix & Gorgon Seed Herbal Tea, large box with 10 sachets",
+        "width": 1152,
+        "height": 1152
+      },
+      "small": {
+        "price": 4.49,
+        "count": 7,
+        "photo": "1643-qs01-small.webp",
+        "alt": "1643 Adzuki, Coix & Gorgon Seed Herbal Tea, small box with 7 sachets",
+        "width": 1152,
+        "height": 864
+      }
+    }
   },
   {
     "id": "monk-fruit-mint",
@@ -79,14 +139,29 @@ const products = [
     "flavor": "Cool mint, monk fruit and citrus peel",
     "description": "A cool mint aroma with monk-fruit sweetness and a light citrus-peel note.",
     "ingredients": "Malva nuts (pang da hai), aged tangerine peel, chrysanthemum, monk fruit, mint leaves, honeysuckle.",
-    "alt": "1643 Malva Nut & Monk Fruit Herbal Tea LY01 box with a gold lid on a green backdrop",
     "body": 2,
     "finish": 5,
     "water": 90,
     "time": "4–6",
-    "price": 9.9,
     "subscription": true,
     "zh": "胖大海罗汉果茶",
-    "photo": "1643-ly01.webp"
+    "variants": {
+      "large": {
+        "price": 7.5,
+        "count": 10,
+        "photo": "1643-ly01-large.webp",
+        "alt": "1643 Malva Nut & Monk Fruit Herbal Tea, large box with 10 sachets",
+        "width": 1152,
+        "height": 1152
+      },
+      "small": {
+        "price": 5.39,
+        "count": 7,
+        "photo": "1643-ly01-small.webp",
+        "alt": "1643 Malva Nut & Monk Fruit Herbal Tea, small box with 7 sachets",
+        "width": 1152,
+        "height": 864
+      }
+    }
   }
 ];
