@@ -1,0 +1,14 @@
+<div class="values"><div class="wrap values-grid"><div>{% render 'icon', name: 'leaf' %}<span>{{ 'home.value1' | t }}<small>{{ 'home.value1_text' | t }}</small></span></div><div>{% render 'icon', name: 'sun' %}<span>{{ 'home.value2' | t }}<small>{{ 'home.value2_text' | t }}</small></span></div><div>{% render 'icon', name: 'cup' %}<span>{{ 'home.value3' | t }}<small>{{ 'home.value3_text' | t }}</small></span></div></div></div>
+{% schema %}
+{
+  "name": "Values",
+  "tag": "section",
+  "class": "section-shell",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Values"
+    }
+  ]
+}
+{% endschema %}

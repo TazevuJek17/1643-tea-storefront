@@ -1,0 +1,13 @@
+<div class="wrap section-space" data-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=4&intent=related">
+{% if recommendations.performed and recommendations.products_count > 0 %}<div class="section-heading"><p class="eyebrow">1643 · HERBAL INFUSIONS</p><h2>{{ 'product.related' | t }}</h2></div><div class="product-grid">{% for related in recommendations.products %}{% render 'product-card', card_product: related %}{% endfor %}</div>{% endif %}</div>
+{% schema %}
+{
+  "name": "Related products",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Related products"
+    }
+  ]
+}
+{% endschema %}

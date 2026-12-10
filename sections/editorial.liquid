@@ -1,0 +1,85 @@
+<div class="editorial {% if section.settings.reverse %}editorial-reverse{% endif %}"><div class="editorial-image">{% if section.settings.image != blank %}{{ section.settings.image | image_url: width: 1500 | image_tag: loading: 'lazy', widths: '500, 900, 1200, 1500', sizes: '(min-width: 750px) 50vw, 100vw' }}{% else %}<img src="{{ section.settings.fallback | asset_url }}" alt="{{ section.settings.image_alt | escape }}" width="1236" height="852" loading="lazy">{% endif %}</div><div class="editorial-copy"><p class="eyebrow">{{ section.settings.eyebrow | escape }}</p><h2>{{ section.settings.heading | escape | newline_to_br }}</h2><div class="rte">{{ section.settings.text }}</div>{% if section.settings.link != blank %}<a class="underlined" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a>{% endif %}</div></div>
+{% schema %}
+{
+  "name": "Editorial",
+  "tag": "section",
+  "class": "section-shell",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photograph"
+    },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "Included photograph",
+      "options": [
+        {
+          "value": "temple.webp",
+          "label": "Temple gate (real photograph)"
+        },
+        {
+          "value": "botanicals.webp",
+          "label": "Botanicals (illustrative)"
+        },
+        {
+          "value": "village.webp",
+          "label": "Xiaomen village (real photograph)"
+        },
+        {
+          "value": "temple-building.webp",
+          "label": "Temple building (real photograph)"
+        }
+      ],
+      "default": "temple.webp"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description",
+      "default": "Ningguo Chan Temple in Xiaomen Village"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "ROOTED IN XIAOMEN"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A village. A tradition.\nA new everyday ritual."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Our story begins in Xiaomen Village, Ningbo, with a tradition of sharing botanical teas. Five blends bring that story into your everyday cup.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Link label",
+      "default": "Read our story"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse",
+      "label": "Reverse layout",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial"
+    }
+  ]
+}
+{% endschema %}

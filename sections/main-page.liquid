@@ -1,0 +1,14 @@
+<div class="wrap narrow section-space"><p class="eyebrow">1643 · 益陆思善</p><h1>{{ page.title | escape }}</h1><div class="rte page-content">{{ page.content }}</div>{% for block in section.blocks %}{% render block %}{% endfor %}</div>
+{% schema %}
+{
+  "name": "Main Page",
+  "tag": "section",
+  "class": "section-shell",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

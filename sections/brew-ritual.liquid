@@ -1,0 +1,14 @@
+<div class="wrap section-space brew-section"><div class="section-heading"><p class="eyebrow">{{ 'brew.eyebrow' | t }}</p><h2>{{ 'brew.heading' | t }}</h2><p>{{ 'brew.intro' | t }}</p></div><div class="brew-grid"><div>{% render 'icon', name: 'cup' %}<h3>{{ 'brew.step1' | t }}</h3><p>{{ 'brew.step1_text' | t }}</p></div><div>{% render 'icon', name: 'sun' %}<h3>{{ 'brew.step2' | t }}</h3><p>{{ 'brew.step2_text' | t }}</p></div><div>{% render 'icon', name: 'leaf' %}<h3>{{ 'brew.step3' | t }}</h3><p>{{ 'brew.step3_text' | t }}</p></div></div></div>
+{% schema %}
+{
+  "name": "Brew Ritual",
+  "tag": "section",
+  "class": "section-shell",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Brew Ritual"
+    }
+  ]
+}
+{% endschema %}

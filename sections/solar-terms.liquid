@@ -1,0 +1,43 @@
+<div class="wrap section-space"><div class="section-heading"><p class="eyebrow">THE TRADITIONAL CALENDAR</p><h2>{{ section.settings.heading | escape }}</h2></div><div class="solar-terms-grid">{% for block in section.blocks %}<article {{ block.shopify_attributes }}><span>{{ block.settings.season | escape }}</span><h3>{{ block.settings.chinese | escape }}</h3><p>{{ block.settings.english | escape }}</p></article>{% endfor %}</div></div>
+{% schema %}
+{
+  "name": "24 Solar terms",
+  "max_blocks": 24,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Twenty-four ways to notice the year."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "term",
+      "name": "Solar term",
+      "settings": [
+        {
+          "type": "text",
+          "id": "chinese",
+          "label": "Chinese"
+        },
+        {
+          "type": "text",
+          "id": "english",
+          "label": "English"
+        },
+        {
+          "type": "text",
+          "id": "season",
+          "label": "Season"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "24 Solar terms"
+    }
+  ]
+}
+{% endschema %}

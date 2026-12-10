@@ -1,0 +1,14 @@
+<div class="newsletter"><div class="wrap newsletter-inner"><div><p class="eyebrow">{{ 'newsletter.eyebrow' | t }}</p><h2>{{ 'newsletter.title' | t }}</h2><p>{{ 'newsletter.text' | t }}</p></div><div>{% assign newsletter_id = 'Newsletter-' | append: section.id %}{% form 'customer', id: newsletter_id, class: 'newsletter-form' %}<input type="hidden" name="contact[tags]" value="newsletter"><label class="visually-hidden" for="Email-{{ section.id }}">{{ 'contact.email' | t }}</label><div class="email-input"><input id="Email-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" placeholder="{{ 'newsletter.placeholder' | t }}" value="{{ form.email }}" required><button type="submit">{{ 'newsletter.button' | t }}</button></div><label class="consent"><input type="checkbox" name="contact[accepts_marketing]" value="true" required>{{ 'newsletter.consent' | t }}</label>{% if form.posted_successfully? %}<p role="status">{{ 'newsletter.success' | t }}</p>{% endif %}{{ form.errors | default_errors }}{% endform %}</div></div></div>
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "class": "section-shell",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

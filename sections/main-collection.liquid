@@ -1,0 +1,11 @@
+<div class="collection-intro"><div class="wrap"><p class="eyebrow">{{ 'collection.eyebrow' | t }}</p><h1>{{ collection.title | escape }}</h1>{% if collection.description != blank %}<div class="rte">{{ collection.description }}</div>{% else %}<p>{{ 'collection.intro' | t }}</p>{% endif %}</div></div>
+<div class="wrap section-space collection-section"><div class="collection-toolbar"><nav class="tag-filters" aria-label="{{ 'collection.filter' | t }}"><a href="{{ collection.url }}" {% if current_tags == blank %}aria-current="page"{% endif %}>{{ 'collection.all' | t }}</a>{% for tag in collection.all_tags %}{% unless tag contains '_' %}{% assign tag_handle = tag | handleize %}<a href="{{ collection.url }}/{{ tag_handle }}" {% if current_tags contains tag %}aria-current="page"{% endif %}>{{ tag | escape }}</a>{% endunless %}{% endfor %}</nav><form method="get"><label class="visually-hidden" for="SortBy">{{ 'collection.sort' | t }}</label><select name="sort_by" id="SortBy" data-auto-submit>{% assign sort_by = collection.sort_by | default: collection.default_sort_by %}{% for option in collection.sort_options %}<option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}</select><noscript><button type="submit">{{ 'general.apply' | t }}</button></noscript></form></div>
+{% paginate collection.products by 12 %}<p class="results-count">{{ 'collection.count' | t: count: collection.products_count }}</p><div class="product-grid">{% for card_product in collection.products %}{% render 'product-card', card_product: card_product %}{% else %}<div class="empty-state"><p>{{ 'collection.empty' | t }}</p><a class="underlined" href="{{ routes.all_products_collection_url }}">{{ 'collection.all' | t }}</a></div>{% endfor %}</div>{% render 'pagination', paginate: paginate %}{% endpaginate %}</div>
+{% schema %}
+{
+  "name": "Main Collection",
+  "tag": "section",
+  "class": "section-shell",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,7 @@
+<div class="wrap section-space"><div class="section-heading"><h1>{{ 'collection.browse' | t }}</h1></div>{% paginate collections by 12 %}<div class="product-grid">{% for collection in collections %}<article><a href="{{ collection.url }}">{% if collection.featured_image %}{{ collection.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: collection.title }}{% endif %}<h2>{{ collection.title | escape }}</h2></a></article>{% endfor %}</div>{% render 'pagination', paginate: paginate %}{% endpaginate %}</div>
+{% schema %}
+{
+  "name": "Collection list",
+  "settings": []
+}
+{% endschema %}

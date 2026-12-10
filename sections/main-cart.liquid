@@ -1,0 +1,20 @@
+<div class="wrap cart-page section-space"><div class="heading-row"><h1>{{ 'cart.title' | t }}</h1><a class="underlined" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></div>
+{% if cart.item_count == 0 %}<div class="empty-state"><p>{{ 'cart.empty' | t }}</p><a class="button" href="{{ routes.all_products_collection_url }}">{{ 'nav.shop' | t }}</a></div>{% else %}<form action="{{ routes.cart_url }}" method="post" id="CartForm" class="cart-layout"><div class="cart-lines">{% for item in cart.items %}<div class="cart-line"><a class="cart-line-image" href="{{ item.url }}">{% if item.image %}{{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: item.product.title }}{% else %}{% capture cart_fallback %}{% render 'tea-data', product: item.product, field: 'asset' %}{% endcapture %}{% assign cart_fallback = cart_fallback | strip %}{% if cart_fallback != blank %}<img src="{{ cart_fallback | asset_url }}" alt="{{ item.product.title | escape }}" width="200" height="100">{% endif %}{% endif %}</a><div class="cart-line-detail"><h2><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h2>{% unless item.product.has_only_default_variant %}<p>{{ item.variant.title | escape }}</p>{% endunless %}{% if item.selling_plan_allocation %}<p>{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>{% endif %}{% for property in item.properties %}{% assign first_character = property.first | slice: 0 %}{% unless property.last == blank or first_character == '_' %}<p>{{ property.first | escape }}: {{ property.last | escape }}</p>{% endunless %}{% endfor %}
+<span>{% render 'money', amount: item.final_price %}</span>{% for discount in item.line_level_discount_allocations %}<p class="discount">{{ discount.discount_application.title | escape }} (−{% render 'money', amount: discount.amount %})</p>{% endfor %}
+<div class="cart-line-controls"><div class="quantity"><button type="button" data-quantity-minus aria-label="{{ 'product.decrease' | t }}">−</button><input aria-label="{{ 'product.quantity' | t }} — {{ item.product.title | escape }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" step="{{ item.variant.quantity_rule.increment | default: 1 }}" {% if item.variant.quantity_rule.max %}max="{{ item.variant.quantity_rule.max }}"{% endif %}><button type="button" data-quantity-plus aria-label="{{ 'product.increase' | t }}">+</button></div><a class="text-button" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a></div></div><strong class="line-total">{% render 'money', amount: item.final_line_price %}</strong></div>{% endfor %}<button type="submit" name="update" class="text-button">{{ 'cart.update' | t }}</button></div>
+<div class="cart-summary"><h2>{{ 'cart.summary' | t }}</h2>{% for discount in cart.cart_level_discount_applications %}<p>{{ discount.title | escape }} <span>−{% render 'money', amount: discount.total_allocated_amount %}</span></p>{% endfor %}<p class="cart-subtotal">{{ 'cart.subtotal' | t }}<strong>{% render 'money', amount: cart.total_price %}</strong></p><p class="muted">{{ 'cart.shipping' | t }}</p><label for="CartNote">{{ 'cart.note' | t }}</label><textarea id="CartNote" name="note" rows="3">{{ cart.note | escape }}</textarea><button class="button checkout-button" name="checkout" type="submit">{{ 'cart.checkout' | t }}</button>{% if section.settings.additional_checkout and additional_checkout_buttons %}<div class="additional-checkout">{{ content_for_additional_checkout_buttons }}</div>{% endif %}</div></form>{% endif %}</div>
+{% schema %}
+{
+  "name": "Main Cart",
+  "tag": "section",
+  "class": "section-shell",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "additional_checkout",
+      "label": "Show accelerated checkout options",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

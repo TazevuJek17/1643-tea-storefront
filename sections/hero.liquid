@@ -1,0 +1,44 @@
+<div class="hero">
+  {% if section.settings.image != blank %}{{ section.settings.image | image_url: width: 2400 | image_tag: class: 'hero-image', widths: '750, 1100, 1500, 2000, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.image.alt }}{% else %}<img class="hero-image" src="{{ 'ritual.webp' | asset_url }}" width="1536" height="1024" alt="{{ 'home.hero_alt' | t }}" fetchpriority="high">{% endif %}
+  <div class="hero-shade"></div><div class="wrap hero-content"><p class="eyebrow">{{ section.settings.eyebrow | default: 'CHINESE HERBAL INFUSIONS' | escape }}</p><h1>{% if section.settings.heading != blank %}{{ section.settings.heading | escape | newline_to_br }}{% else %}{{ 'home.hero_heading' | t }}{% endif %}</h1><p class="hero-description">{% if section.settings.text != blank %}{{ section.settings.text | escape }}{% else %}{{ 'home.hero_text' | t }}{% endif %}</p><div class="button-row"><a class="button button-cream" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ 'nav.shop' | t }}</a><a class="hero-story" href="{{ routes.root_url }}pages/our-story">{{ 'nav.story' | t }}</a></div></div>
+  <div class="hero-foot wrap"><span>{{ 'home.hero_foot' | t }}</span><span>益陆思善 · 1643</span></div>
+</div>
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "section-shell",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero photograph"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Shop link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

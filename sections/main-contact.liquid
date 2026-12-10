@@ -1,0 +1,16 @@
+<div class="wrap section-space contact-layout"><div><p class="eyebrow">{{ 'contact.eyebrow' | t }}</p><h1>{{ page.title | escape }}</h1><div class="rte">{{ page.content }}</div><p>{{ 'contact.intro' | t }}</p><div class="contact-photo"><img src="{{ 'temple.webp' | asset_url }}" alt="Ningguo Chan Temple in Xiaomen Village" width="1236" height="852" loading="lazy"></div><p class="muted">{{ 'contact.location' | t }}</p></div><div>{% assign contact_id = 'Contact-' | append: section.id %}{% form 'contact', id: contact_id, class: 'contact-form' %}{% if form.posted_successfully? %}<p role="status" class="form-success">{{ 'contact.success' | t }}</p>{% endif %}{{ form.errors | default_errors }}<div class="form-row"><label for="Name-{{ section.id }}">{{ 'contact.name' | t }}</label><input id="Name-{{ section.id }}" type="text" name="contact[name]" value="{{ form.name | default: customer.name | escape }}" autocomplete="name" required></div><div class="form-row"><label for="Email-{{ section.id }}">{{ 'contact.email' | t }}</label><input id="Email-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email | default: customer.email | escape }}" autocomplete="email" required></div>{% if section.settings.trade %}<div class="form-row"><label for="Company-{{ section.id }}">{{ 'contact.company' | t }}</label><input id="Company-{{ section.id }}" name="contact[company]" autocomplete="organization"></div><div class="form-row"><label for="Country-{{ section.id }}">{{ 'contact.country' | t }}</label><input id="Country-{{ section.id }}" name="contact[country]" autocomplete="country-name"></div><input type="hidden" name="contact[subject]" value="Wholesale enquiry">{% endif %}<div class="form-row"><label for="Message-{{ section.id }}">{{ 'contact.message' | t }}</label><textarea id="Message-{{ section.id }}" name="contact[body]" rows="7" required>{{ form.body | escape }}</textarea></div><button class="button" type="submit">{{ 'contact.send' | t }}</button>{% endform %}</div></div>
+{% schema %}
+{
+  "name": "Main Contact",
+  "tag": "section",
+  "class": "section-shell",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "trade",
+      "label": "Show wholesale fields",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

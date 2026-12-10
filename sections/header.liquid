@@ -1,0 +1,43 @@
+{% if section.settings.announcement != blank %}<div class="announcement">{{ section.settings.announcement | escape }}</div>{% endif %}
+<header class="site-header" data-header>
+<div class="header-inner wrap">
+  <button type="button" class="icon-button menu-toggle" aria-expanded="false" aria-controls="MobileMenu" aria-label="{{ 'general.menu' | t }}" data-menu-toggle>{% render 'icon', name: 'menu' %}</button>
+  <a href="{{ routes.root_url }}" class="brand" aria-label="{{ shop.name | escape }}">
+  {% if settings.logo != blank %}{{ settings.logo | image_url: width: 440 | image_tag: widths: '220, 440', sizes: '180px', class: 'brand-logo', alt: shop.name }}{% else %}<img src="{{ 'brand-logo.png' | asset_url }}" alt="1643 — 益陆思善 OSFT Technology" width="275" height="107" class="brand-logo">{% endif %}</a>
+  <nav class="desktop-nav" aria-label="{{ 'general.navigation' | t }}">
+  {% if section.settings.menu != blank %}{% for link in section.settings.menu.links %}<a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor %}{% else %}
+  <a href="{{ routes.all_products_collection_url }}">{{ 'nav.shop' | t }}</a>
+  <a href="{{ routes.root_url }}pages/our-story">{{ 'nav.story' | t }}</a>
+  <a href="{{ routes.root_url }}pages/solar-terms">{{ 'nav.seasons' | t }}</a>
+  <a href="{{ routes.root_url }}pages/contact">{{ 'nav.contact' | t }}</a>{% endif %}
+  </nav>
+  <div class="header-actions">
+    <a class="icon-button" href="{{ routes.search_url }}" aria-label="{{ 'search.title' | t }}">{% render 'icon', name: 'search' %}</a>
+    {% if shop.customer_accounts_enabled %}<a class="icon-button account-link" href="{{ routes.account_url }}" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'account' %}</a>{% endif %}
+    <a class="bag-link icon-button" href="{{ routes.cart_url }}" aria-label="{{ 'cart.title' | t }}">{% render 'icon', name: 'bag' %}<span data-cart-count>{{ cart.item_count }}</span></a>
+  </div>
+</div>
+<nav id="MobileMenu" class="mobile-menu wrap" aria-label="{{ 'general.navigation' | t }}" hidden>
+  {% if section.settings.menu != blank %}{% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}{% else %}<a href="{{ routes.all_products_collection_url }}">{{ 'nav.shop' | t }}</a><a href="{{ routes.root_url }}pages/our-story">{{ 'nav.story' | t }}</a><a href="{{ routes.root_url }}pages/solar-terms">{{ 'nav.seasons' | t }}</a><a href="{{ routes.root_url }}pages/contact">{{ 'nav.contact' | t }}</a>{% endif %}
+</nav>
+<noscript><nav class="wrap no-js-nav"><a href="{{ routes.all_products_collection_url }}">{{ 'nav.shop' | t }}</a><a href="{{ routes.root_url }}pages/our-story">{{ 'nav.story' | t }}</a><a href="{{ routes.root_url }}pages/contact">{{ 'nav.contact' | t }}</a></nav></noscript>
+</header>
+{% schema %}
+{
+  "name": "Header",
+  "tag": "section",
+  "class": "section-shell",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement",
+      "label": "Announcement (optional)"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu"
+    }
+  ]
+}
+{% endschema %}

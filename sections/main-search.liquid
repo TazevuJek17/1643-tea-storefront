@@ -1,0 +1,9 @@
+<div class="wrap section-space"><div class="section-heading"><p class="eyebrow">1643 · HERBAL INFUSIONS</p><h1>{{ 'search.title' | t }}</h1><form class="search-form" action="{{ routes.search_url }}" method="get"><label class="visually-hidden" for="Search">{{ 'search.title' | t }}</label><input id="Search" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}"><input type="hidden" name="type" value="product"><button type="submit" class="button">{{ 'search.button' | t }}</button></form></div>{% if search.performed %}{% paginate search.results by 12 %}<p class="results-count">{{ 'search.count' | t: count: search.results_count }}</p><div class="product-grid">{% for result in search.results %}{% if result.object_type == 'product' %}{% render 'product-card', card_product: result %}{% else %}<article><h2><a href="{{ result.url }}">{{ result.title | escape }}</a></h2></article>{% endif %}{% else %}<p class="empty-state">{{ 'search.empty' | t }}</p>{% endfor %}</div>{% render 'pagination', paginate: paginate %}{% endpaginate %}{% endif %}</div>
+{% schema %}
+{
+  "name": "Main Search",
+  "tag": "section",
+  "class": "section-shell",
+  "settings": []
+}
+{% endschema %}
