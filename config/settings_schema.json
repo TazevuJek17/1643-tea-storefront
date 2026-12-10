@@ -1,0 +1,49 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "1643 Ritual",
+    "theme_author": "1643",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Brand & colour",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "color",
+        "id": "ink",
+        "label": "Text & primary buttons",
+        "default": "#173E32"
+      },
+      {
+        "type": "color",
+        "id": "paper",
+        "label": "Page background",
+        "default": "#FAF7F0"
+      },
+      {
+        "type": "color",
+        "id": "sage",
+        "label": "Secondary background",
+        "default": "#E8EBDD"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_currency",
+        "label": "Show currency code",
+        "default": true
+      }
+    ]
+  }
+]
