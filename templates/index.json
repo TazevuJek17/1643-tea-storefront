@@ -1,0 +1,76 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "values": {
+      "type": "values",
+      "settings": {}
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "limit": 5
+      }
+    },
+    "story": {
+      "type": "editorial",
+      "settings": {
+        "link": "shopify://pages/our-story"
+      }
+    },
+    "categories": {
+      "type": "categories",
+      "settings": {},
+      "blocks": {
+        "floral": {
+          "type": "category",
+          "settings": {
+            "title": "Floral & fragrant",
+            "subtitle": "Rose, honeysuckle & chrysanthemum",
+            "link": "/collections/all/floral"
+          }
+        },
+        "grain": {
+          "type": "category",
+          "settings": {
+            "title": "Grain & root",
+            "subtitle": "Mellow, earthy, quietly comforting",
+            "link": "/collections/all/grain-root"
+          }
+        },
+        "herbal": {
+          "type": "category",
+          "settings": {
+            "title": "Fresh & herbal",
+            "subtitle": "Monk fruit meets a hint of mint",
+            "link": "/collections/all/fresh-herbal"
+          }
+        }
+      },
+      "block_order": [
+        "floral",
+        "grain",
+        "herbal"
+      ]
+    },
+    "brew": {
+      "type": "brew-ritual",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "values",
+    "featured",
+    "story",
+    "categories",
+    "brew",
+    "newsletter"
+  ]
+}

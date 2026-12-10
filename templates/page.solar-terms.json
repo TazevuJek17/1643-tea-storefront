@@ -1,0 +1,256 @@
+{
+  "sections": {
+    "title": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "A slower way to follow the year.",
+        "text": "<p>The traditional Chinese calendar marks twenty-four solar terms — small changes in light, weather and the world around us.</p>"
+      }
+    },
+    "seasons": {
+      "type": "editorial",
+      "settings": {
+        "eyebrow": "THE 24 SOLAR TERMS",
+        "heading": "Let the seasons\nset the pace.",
+        "text": "<p>The solar terms inspire the way we think about tea — as a moment to notice the season, rather than a fixed routine.</p><p>Our first collection includes five blends. Choose by flavour, brew as directed on the pack and make the ritual your own.</p>",
+        "fallback": "botanicals.webp",
+        "image_alt": "THE 24 SOLAR TERMS",
+        "reverse": true
+      }
+    },
+    "brew": {
+      "type": "brew-ritual",
+      "settings": {}
+    },
+    "calendar": {
+      "type": "solar-terms",
+      "settings": {},
+      "blocks": {
+        "term0": {
+          "type": "term",
+          "settings": {
+            "chinese": "立春",
+            "english": "Beginning of Spring",
+            "season": "Spring"
+          }
+        },
+        "term1": {
+          "type": "term",
+          "settings": {
+            "chinese": "雨水",
+            "english": "Rain Water",
+            "season": "Spring"
+          }
+        },
+        "term2": {
+          "type": "term",
+          "settings": {
+            "chinese": "惊蛰",
+            "english": "Awakening of Insects",
+            "season": "Spring"
+          }
+        },
+        "term3": {
+          "type": "term",
+          "settings": {
+            "chinese": "春分",
+            "english": "Spring Equinox",
+            "season": "Spring"
+          }
+        },
+        "term4": {
+          "type": "term",
+          "settings": {
+            "chinese": "清明",
+            "english": "Clear and Bright",
+            "season": "Spring"
+          }
+        },
+        "term5": {
+          "type": "term",
+          "settings": {
+            "chinese": "谷雨",
+            "english": "Grain Rain",
+            "season": "Spring"
+          }
+        },
+        "term6": {
+          "type": "term",
+          "settings": {
+            "chinese": "立夏",
+            "english": "Beginning of Summer",
+            "season": "Summer"
+          }
+        },
+        "term7": {
+          "type": "term",
+          "settings": {
+            "chinese": "小满",
+            "english": "Grain Buds",
+            "season": "Summer"
+          }
+        },
+        "term8": {
+          "type": "term",
+          "settings": {
+            "chinese": "芒种",
+            "english": "Grain in Ear",
+            "season": "Summer"
+          }
+        },
+        "term9": {
+          "type": "term",
+          "settings": {
+            "chinese": "夏至",
+            "english": "Summer Solstice",
+            "season": "Summer"
+          }
+        },
+        "term10": {
+          "type": "term",
+          "settings": {
+            "chinese": "小暑",
+            "english": "Minor Heat",
+            "season": "Summer"
+          }
+        },
+        "term11": {
+          "type": "term",
+          "settings": {
+            "chinese": "大暑",
+            "english": "Major Heat",
+            "season": "Summer"
+          }
+        },
+        "term12": {
+          "type": "term",
+          "settings": {
+            "chinese": "立秋",
+            "english": "Beginning of Autumn",
+            "season": "Autumn"
+          }
+        },
+        "term13": {
+          "type": "term",
+          "settings": {
+            "chinese": "处暑",
+            "english": "End of Heat",
+            "season": "Autumn"
+          }
+        },
+        "term14": {
+          "type": "term",
+          "settings": {
+            "chinese": "白露",
+            "english": "White Dew",
+            "season": "Autumn"
+          }
+        },
+        "term15": {
+          "type": "term",
+          "settings": {
+            "chinese": "秋分",
+            "english": "Autumn Equinox",
+            "season": "Autumn"
+          }
+        },
+        "term16": {
+          "type": "term",
+          "settings": {
+            "chinese": "寒露",
+            "english": "Cold Dew",
+            "season": "Autumn"
+          }
+        },
+        "term17": {
+          "type": "term",
+          "settings": {
+            "chinese": "霜降",
+            "english": "Frost’s Descent",
+            "season": "Autumn"
+          }
+        },
+        "term18": {
+          "type": "term",
+          "settings": {
+            "chinese": "立冬",
+            "english": "Beginning of Winter",
+            "season": "Winter"
+          }
+        },
+        "term19": {
+          "type": "term",
+          "settings": {
+            "chinese": "小雪",
+            "english": "Minor Snow",
+            "season": "Winter"
+          }
+        },
+        "term20": {
+          "type": "term",
+          "settings": {
+            "chinese": "大雪",
+            "english": "Major Snow",
+            "season": "Winter"
+          }
+        },
+        "term21": {
+          "type": "term",
+          "settings": {
+            "chinese": "冬至",
+            "english": "Winter Solstice",
+            "season": "Winter"
+          }
+        },
+        "term22": {
+          "type": "term",
+          "settings": {
+            "chinese": "小寒",
+            "english": "Minor Cold",
+            "season": "Winter"
+          }
+        },
+        "term23": {
+          "type": "term",
+          "settings": {
+            "chinese": "大寒",
+            "english": "Major Cold",
+            "season": "Winter"
+          }
+        }
+      },
+      "block_order": [
+        "term0",
+        "term1",
+        "term2",
+        "term3",
+        "term4",
+        "term5",
+        "term6",
+        "term7",
+        "term8",
+        "term9",
+        "term10",
+        "term11",
+        "term12",
+        "term13",
+        "term14",
+        "term15",
+        "term16",
+        "term17",
+        "term18",
+        "term19",
+        "term20",
+        "term21",
+        "term22",
+        "term23"
+      ]
+    }
+  },
+  "order": [
+    "title",
+    "seasons",
+    "calendar",
+    "brew"
+  ]
+}

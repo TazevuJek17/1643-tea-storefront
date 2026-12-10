@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": {
+      "type": "editorial",
+      "settings": {
+        "eyebrow": "CONNECTED TO XIAOMEN",
+        "heading": "A village at the heart\nof the story.",
+        "text": "<p>Our commitment is to contribute ¥1 from every box of 1643 tea sold to a charitable foundation, directed to Xiaomen Village development and charitable causes.</p><p>The receiving foundation and reporting arrangements will be shared here as they are confirmed.</p>",
+        "fallback": "village.webp",
+        "image_alt": "CONNECTED TO XIAOMEN",
+        "reverse": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

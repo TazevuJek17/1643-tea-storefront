@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "title": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "A story shared through tea.",
+        "text": "<p>From Xiaomen Village in Ningbo, five botanical blends carry a local tradition into everyday life.</p>"
+      }
+    },
+    "temple": {
+      "type": "editorial",
+      "settings": {
+        "eyebrow": "NINGGUO CHAN TEMPLE",
+        "heading": "The place behind the name.",
+        "text": "<p>According to the brand’s source materials, Ningguo Chan Temple was founded in 1640. The tradition of sharing herbal teas with villagers dates to 1643 — the year that gives our brand its name.</p>",
+        "fallback": "temple.webp",
+        "image_alt": "NINGGUO CHAN TEMPLE",
+        "reverse": false
+      }
+    },
+    "today": {
+      "type": "editorial",
+      "settings": {
+        "eyebrow": "A NEW CHAPTER · 2025",
+        "heading": "Traditional recipes.\nEveryday moments.",
+        "text": "<p>In 2025, Venerable Fuwen shared a collection of more than fifty traditional herbal tea recipes. Five blends were selected for the first range.</p><p>The idea is a simple one — make space in the day for botanicals, warm water and a moment of attention.</p>",
+        "fallback": "botanicals.webp",
+        "image_alt": "A NEW CHAPTER · 2025",
+        "reverse": true
+      }
+    },
+    "village": {
+      "type": "editorial",
+      "settings": {
+        "eyebrow": "XIAOMEN VILLAGE · NINGBO",
+        "heading": "Rooted in a real place.",
+        "text": "<p>1643 is connected to Xiaomen Village, Beilun, Ningbo, in Zhejiang, China. This village and its temple tradition are the starting point of our story.</p><p>Our green emblem expresses balance and connection. OSFT stands for One Six Four Three.</p>",
+        "fallback": "village.webp",
+        "image_alt": "XIAOMEN VILLAGE · NINGBO",
+        "reverse": false
+      }
+    }
+  },
+  "order": [
+    "title",
+    "temple",
+    "today",
+    "village"
+  ]
+}
